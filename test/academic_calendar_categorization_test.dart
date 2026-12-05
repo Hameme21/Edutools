@@ -36,6 +36,34 @@ void main() {
 
       final withdrawal = notices.firstWhere((n) => n.title.contains('Course Withdrawal'));
       expect(withdrawal.category, equals(NoticeCategory.administrative));
+
+      final satOnline = notices.firstWhere((n) => n.title.contains('Regular Saturday Class (online)'));
+      expect(satOnline.category, equals(NoticeCategory.classNotice));
+
+      final wedOnline = notices.firstWhere((n) => n.title.contains('Regular Wednesday Class (online)'));
+      expect(wedOnline.category, equals(NoticeCategory.classNotice));
+
+      final sunOnline = notices.firstWhere((n) => n.title.contains('Regular Sunday Class (online)'));
+      expect(sunOnline.category, equals(NoticeCategory.classNotice));
+
+      final regSat = notices.firstWhere((n) => n.title == 'Regular Saturday Classes');
+      expect(regSat.category, equals(NoticeCategory.classNotice));
+
+      final regWed = notices.firstWhere((n) => n.title == 'Regular Wednesday Classes');
+      expect(regWed.category, equals(NoticeCategory.classNotice));
+
+      final makeupTue = notices.firstWhere((n) => n.title.contains('Make-up class'));
+      expect(makeupTue.category, equals(NoticeCategory.classNotice));
+
+      // Legacy synced JSON with category 'event' for regular online class normalizes to classNotice
+      final normalized = AcademicNotice.fromJson({
+        'id': 'LEGACY-1',
+        'title': 'Regular Online Class (Wednesday)',
+        'startDate': '2026-12-17',
+        'endDate': '2026-12-17',
+        'category': 'event',
+      });
+      expect(normalized.category, equals(NoticeCategory.classNotice));
     });
 
     test('ICS file containing class schedule only parses to classes, not notices', () {

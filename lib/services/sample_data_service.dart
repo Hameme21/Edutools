@@ -199,6 +199,8 @@ class SampleDataService {
           lowerTitle.contains('semester fee') ||
           (lowerTitle.contains('fee') && !lowerTitle.contains('drop'));
 
+      final isClassNotice = AcademicNotice.isClassScheduleNoticeTitle(title);
+
       NoticeCategory category;
       if (isFee) {
         category = NoticeCategory.semesterFee;
@@ -208,6 +210,8 @@ class SampleDataService {
         category = NoticeCategory.administrative;
       } else if (isExam) {
         category = NoticeCategory.exam;
+      } else if (isClassNotice) {
+        category = NoticeCategory.classNotice;
       } else {
         category = NoticeCategory.event;
       }

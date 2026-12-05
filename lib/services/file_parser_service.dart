@@ -257,6 +257,9 @@ class FileParserService {
             categories.contains('semesterfee') ||
             categories.contains('fee');
 
+        final isClassNotice = categories.contains('class') ||
+            AcademicNotice.isClassScheduleNoticeTitle(title);
+
         NoticeCategory category;
         if (isHoliday) {
           category = NoticeCategory.holiday;
@@ -266,8 +269,10 @@ class FileParserService {
           category = NoticeCategory.administrative;
         } else if (isFee) {
           category = NoticeCategory.semesterFee;
+        } else if (isClassNotice) {
+          category = NoticeCategory.classNotice;
         } else {
-          // Others are Events (e.g. orientation, classes begin, makeup classes)
+          // Others are Events (e.g. orientation, classes begin)
           category = NoticeCategory.event;
         }
 

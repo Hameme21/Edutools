@@ -351,6 +351,36 @@ class CalendarService {
     return false;
   }
 
+  /// Checks whether a given date falls inside any exam period (Mid-Term or Final Exam)
+  bool isExamDay(DateTime date) {
+    return getExamNotices(date).isNotEmpty;
+  }
+
+  /// Returns examination notices that cover the given date
+  List<AcademicNotice> getExamNotices(DateTime date) {
+    return _notices.where((n) {
+      if (!n.coversDate(date)) return false;
+      final t = n.title.toLowerCase();
+      if (n.category == NoticeCategory.exam) return true;
+      return t.contains('mid-term exam') ||
+          t.contains('midterm exam') ||
+          t.contains('final exam') ||
+          t.contains('examination');
+    }).toList();
+  }
+
+  /// Checks whether regular classes are suspended on the given date (e.g. exam prep)
+  bool isClassesSuspended(DateTime date) {
+    return _notices.any((n) {
+      if (n.isHoliday || !n.coversDate(date)) return false;
+      final t = n.title.toLowerCase();
+      return t.contains('classes will remain suspended') ||
+          t.contains('classes suspended') ||
+          t.contains('exam prep') ||
+          t.contains('no classes');
+    });
+  }
+
   /// Checks whether a given date is marked as a holiday in the academic calendar or is a Semester Break
   bool isHoliday(DateTime date) {
     if (isSemesterBreak(date)) return true;
@@ -400,11 +430,15 @@ class CalendarService {
 
   /// Computes day schedule and enforces:
   /// 1. Holiday Conflict Resolution: classes cancelled on holidays.
-  /// 2. Routine Active Date Range: classes suppressed before semester start or after classes suspended / final exams.
+  /// 2. Exam Period Resolution: class routines removed and notifications suppressed on exam days.
+  /// 3. Routine Active Date Range: classes suppressed before semester start or after classes suspended / final exams.
   CalendarDaySchedule getDaySchedule(DateTime date) {
     final cleanDate = DateTime(date.year, date.month, date.day);
     final hol = isHoliday(cleanDate);
+    final examDay = isExamDay(cleanDate);
+    final suspended = isClassesSuspended(cleanDate);
     final holNotices = getHolidayNotices(cleanDate);
+    final examList = getExamNotices(cleanDate);
     final otherNotices = getOtherNotices(cleanDate);
 
     final isWithinRoutine = isDateWithinRoutine(cleanDate);
@@ -427,7 +461,10 @@ class CalendarService {
     return CalendarDaySchedule(
       date: cleanDate,
       isHoliday: hol,
+      isExamDay: examDay,
+      isClassesSuspended: suspended,
       holidayNotices: holNotices,
+      examNotices: examList,
       otherNotices: otherNotices,
       scheduledClasses: scheduledClasses,
       isOutsideRoutineRange: !isWithinRoutine && _routineStartDate != null,
@@ -505,7 +542,11 @@ class CalendarService {
     return {
       'classesToday': daySched.activeClasses.length,
       'isHolidayToday': daySched.isHoliday ? 1 : 0,
-      'cancelledClassesToday': daySched.classesCancelledDueToHoliday ? daySched.scheduledClasses.length : 0,
+      'isExamToday': daySched.isExamDay ? 1 : 0,
+      'isSuspendedToday': daySched.isClassesSuspended ? 1 : 0,
+      'cancelledClassesToday': daySched.classesCancelledDueToHoliday
+          ? daySched.scheduledClasses.length
+          : (daySched.classesCancelledDueToExam ? daySched.scheduledClasses.length : 0),
       'upcomingHolidays': upcomingHolidays,
       'pendingFees': pendingFees,
       'totalClassesLoaded': _classes.length,

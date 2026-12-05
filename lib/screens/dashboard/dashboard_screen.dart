@@ -126,9 +126,47 @@ class DashboardScreen extends StatelessWidget {
   Widget _buildStatsRow(Map<String, int> stats, bool isDark, BuildContext context) {
     final classesToday = stats['classesToday'] ?? 0;
     final isHolidayToday = (stats['isHolidayToday'] ?? 0) == 1;
+    final isExamToday = (stats['isExamToday'] ?? 0) == 1;
+    final isSuspendedToday = (stats['isSuspendedToday'] ?? 0) == 1;
     final cancelledClasses = stats['cancelledClassesToday'] ?? 0;
     final upcomingHolidays = stats['upcomingHolidays'] ?? 0;
     final pendingFees = stats['pendingFees'] ?? 0;
+
+    final String classVal;
+    final String classSub;
+    final IconData classIcon;
+    final Color classColor;
+
+    if (isHolidayToday) {
+      classVal = 'No Class';
+      classSub = '$cancelledClasses cancelled (Holiday)';
+      classIcon = Icons.beach_access_rounded;
+      classColor = const Color(0xFFEF4444);
+    } else if (isExamToday) {
+      classVal = 'No Class';
+      classSub = 'Exam Day • Classes Removed';
+      classIcon = Icons.assignment_rounded;
+      classColor = const Color(0xFF8B5CF6);
+    } else if (isSuspendedToday) {
+      classVal = 'No Class';
+      classSub = 'Classes Suspended';
+      classIcon = Icons.event_busy_rounded;
+      classColor = const Color(0xFFF59E0B);
+    } else {
+      classVal = '$classesToday Active';
+      classSub = 'Regular Schedule';
+      classIcon = Icons.school_rounded;
+      classColor = const Color(0xFF3B82F6);
+    }
+
+    final classesCard = _buildStatCard(
+      title: 'Classes Today',
+      value: classVal,
+      subtitle: classSub,
+      icon: classIcon,
+      accentColor: classColor,
+      isDark: isDark,
+    );
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -136,14 +174,7 @@ class DashboardScreen extends StatelessWidget {
         if (isNarrow) {
           return Column(
             children: [
-              _buildStatCard(
-                title: 'Classes Today',
-                value: isHolidayToday ? 'No Class' : '$classesToday Active',
-                subtitle: isHolidayToday ? '$cancelledClasses cancelled (Holiday)' : 'Regular Schedule',
-                icon: isHolidayToday ? Icons.beach_access_rounded : Icons.school_rounded,
-                accentColor: isHolidayToday ? const Color(0xFFEF4444) : const Color(0xFF3B82F6),
-                isDark: isDark,
-              ),
+              classesCard,
               const SizedBox(height: 8),
               Row(
                 children: [
@@ -175,16 +206,7 @@ class DashboardScreen extends StatelessWidget {
         return Row(
           children: [
             // Classes today
-            Expanded(
-              child: _buildStatCard(
-                title: 'Classes Today',
-                value: isHolidayToday ? 'No Class' : '$classesToday Active',
-                subtitle: isHolidayToday ? '$cancelledClasses cancelled (Holiday)' : 'Regular Schedule',
-                icon: isHolidayToday ? Icons.beach_access_rounded : Icons.school_rounded,
-                accentColor: isHolidayToday ? const Color(0xFFEF4444) : const Color(0xFF3B82F6),
-                isDark: isDark,
-              ),
-            ),
+            Expanded(child: classesCard),
             const SizedBox(width: 8),
 
             // Upcoming holidays

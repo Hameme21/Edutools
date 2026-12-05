@@ -152,6 +152,13 @@ class _NoticesScreenState extends State<NoticesScreen> {
                       ),
                       const SizedBox(width: 8),
                       _buildFilterChip(
+                        label: '📚 Classes',
+                        isSelected: activeFilter == NoticeCategory.classNotice,
+                        onSelected: () => widget.state.setNoticeFilter(NoticeCategory.classNotice),
+                        accentColor: const Color(0xFF0EA5E9),
+                      ),
+                      const SizedBox(width: 8),
+                      _buildFilterChip(
                         label: '🎪 Events',
                         isSelected: activeFilter == NoticeCategory.event,
                         onSelected: () => widget.state.setNoticeFilter(NoticeCategory.event),

@@ -216,7 +216,7 @@ class _CalendarViewWidgetState extends State<CalendarViewWidget> {
 
       final hasFeeNotice = otherNotices.any((n) => n.category == NoticeCategory.semesterFee);
       final hasExamNotice = otherNotices.any((n) => n.category == NoticeCategory.exam);
-      final hasEventNotice = otherNotices.any((n) => n.category == NoticeCategory.event || n.category == NoticeCategory.administrative);
+      final hasEventNotice = otherNotices.any((n) => n.category == NoticeCategory.event || n.category == NoticeCategory.administrative || n.category == NoticeCategory.classNotice);
 
       dayWidgets.add(
         InkWell(

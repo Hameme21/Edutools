@@ -646,6 +646,45 @@ let memGlobalBroadcast = {
 };
 const memStudentStore = new Map();
 
+function isClassNoticeTitle(title = '') {
+  const lower = String(title).toLowerCase();
+  if (
+    lower.includes('classes begin') ||
+    lower.includes('semester begins') ||
+    lower.includes('trimester begins') ||
+    lower.includes('suspended') ||
+    lower.includes('no classes') ||
+    lower.includes('exam prep') ||
+    lower.includes('withdrawal') ||
+    lower.includes('advising') ||
+    lower.includes('registration') ||
+    lower.includes('evaluation') ||
+    lower.includes('drop course')
+  ) {
+    return false;
+  }
+  return (
+    (lower.includes('regular') && lower.includes('class')) ||
+    lower.includes('make-up class') ||
+    lower.includes('makeup class') ||
+    lower.includes('online class') ||
+    /\b(mon|monday|tue|tuesday|wed|wednesday|thu|thursday|fri|friday|sat|saturday|sun|sunday)\s+class(?:es)?\b/.test(lower) ||
+    (lower.includes('class') && lower.includes('(online)'))
+  );
+}
+
+function normalizeSyncedNotices(list) {
+  if (!Array.isArray(list)) return [];
+  return list.map((n) => {
+    if (!n || typeof n !== 'object') return n;
+    const cat = String(n.category || '').toLowerCase();
+    if ((cat === '' || cat === 'event' || cat === 'other') && isClassNoticeTitle(n.title)) {
+      return { ...n, category: 'classNotice' };
+    }
+    return n;
+  });
+}
+
 /**
  * GET /api/calendar/global-sync
  * Retrieves latest synchronized global calendar state
@@ -658,15 +697,15 @@ router.get('/calendar/global-sync', async (req, res) => {
         return res.json({
           version: doc.version,
           source: doc.source,
-          notices: doc.notices,
+          notices: normalizeSyncedNotices(doc.notices),
           classes: doc.classes,
           updatedAt: doc.updatedAt,
         });
       }
     }
-    res.json(memGlobalBroadcast);
+    res.json({ ...memGlobalBroadcast, notices: normalizeSyncedNotices(memGlobalBroadcast.notices) });
   } catch (err) {
-    res.json(memGlobalBroadcast);
+    res.json({ ...memGlobalBroadcast, notices: normalizeSyncedNotices(memGlobalBroadcast.notices) });
   }
 });
 
@@ -680,7 +719,7 @@ router.post('/calendar/global-update', async (req, res) => {
   const now = new Date().toISOString();
 
   const update = {};
-  if (Array.isArray(notices) && notices.length > 0) update.notices = notices;
+  if (Array.isArray(notices) && notices.length > 0) update.notices = normalizeSyncedNotices(notices);
   if (Array.isArray(classes)) update.classes = classes;
   update.version = version;
   update.source = source || 'PC Web Client';

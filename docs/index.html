@@ -1142,6 +1142,8 @@ body {
 .notice-card.semesterFee { border-left: 4px solid var(--amber); }
 .notice-card.exam { border-left: 4px solid var(--purple); }
 .notice-card.administrative { border-left: 4px solid var(--primary); }
+.notice-card.classNotice { border-left: 4px solid #0EA5E9; }
+.notice-card.event { border-left: 4px solid var(--emerald); }
 
 .notice-card-top {
   display: flex;
@@ -1161,6 +1163,8 @@ body {
 .notice-badge.semesterFee { background: var(--amber-light); color: var(--amber); }
 .notice-badge.exam { background: var(--purple-light); color: var(--purple); }
 .notice-badge.administrative { background: var(--primary-light); color: var(--primary); }
+.notice-badge.classNotice { background: rgba(14, 165, 233, 0.14); color: #0EA5E9; }
+.notice-badge.event { background: var(--emerald-light); color: var(--emerald); }
 
 .notice-countdown {
   font-size: 11px;
@@ -3468,6 +3472,7 @@ body {
             <button class="chip" data-filter="semesterFee">💳 Semester Fees</button>
             <button class="chip" data-filter="exam">📝 Exams</button>
             <button class="chip" data-filter="administrative">📑 Administrative</button>
+            <button class="chip" data-filter="classNotice">📚 Classes</button>
             <button class="chip" data-filter="event">📌 Events</button>
           </div>
         </div>
@@ -4403,6 +4408,7 @@ body {
               <option value="semesterFee">💳 Semester Fee Deadline</option>
               <option value="exam">📝 Examination</option>
               <option value="administrative">📑 Administrative / Advising</option>
+              <option value="classNotice">📚 Class Notice</option>
               <option value="event">🎈 Event</option>
             </select>
           </div>
@@ -4657,11 +4663,11 @@ const OFFICIAL_2026_CALENDAR = [
   { id: 'ACAD-07', title: 'Registration (500Tk Fine)', description: 'Late course registration with 500 Tk penalty fine.', startDate: '2026-03-15', endDate: '2026-03-15', category: 'administrative', isHoliday: false, priority: 'high' },
   { id: 'ACAD-08', title: 'Independence Day', description: 'National Holiday. Campus closed. All classes suspended.', startDate: '2026-03-26', endDate: '2026-03-26', category: 'holiday', isHoliday: true, priority: 'urgent' },
   { id: 'ACAD-09', title: 'Last Date of 1st Installment', description: 'Semester tuition 1st installment deadline without late fine.', startDate: '2026-04-12', endDate: '2026-04-12', category: 'semesterFee', isHoliday: false, priority: 'urgent' },
-  { id: 'ACAD-10', title: 'Make-up class (Tue Classes)', description: 'Tuesday schedule classes conducted on Monday.', startDate: '2026-04-13', endDate: '2026-04-13', category: 'event', isHoliday: false, priority: 'medium' },
+  { id: 'ACAD-10', title: 'Make-up class (Tue Classes)', description: 'Tuesday schedule classes conducted on Monday.', startDate: '2026-04-13', endDate: '2026-04-13', category: 'classNotice', isHoliday: false, priority: 'medium' },
   { id: 'ACAD-11', title: 'Holiday: Bangla New Year', description: 'Pohela Boishakh Holiday. Campus closed. All classes cancelled.', startDate: '2026-04-14', endDate: '2026-04-14', category: 'holiday', isHoliday: true, priority: 'urgent' },
   { id: 'ACAD-12', title: 'Mid-Term Exams', description: 'Spring 2026 Mid-Term Examination week. No regular lectures.', startDate: '2026-04-18', endDate: '2026-04-24', category: 'exam', isHoliday: false, priority: 'urgent' },
-  { id: 'ACAD-13', title: 'Regular class (Tue Classes)', description: 'Regular classes following Tuesday timetable.', startDate: '2026-04-25', endDate: '2026-04-25', category: 'event', isHoliday: false, priority: 'low' },
-  { id: 'ACAD-14', title: 'Regular class (Wed Classes)', description: 'Regular classes following Wednesday timetable.', startDate: '2026-04-26', endDate: '2026-04-26', category: 'event', isHoliday: false, priority: 'low' },
+  { id: 'ACAD-13', title: 'Regular class (Tue Classes)', description: 'Regular classes following Tuesday timetable.', startDate: '2026-04-25', endDate: '2026-04-25', category: 'classNotice', isHoliday: false, priority: 'low' },
+  { id: 'ACAD-14', title: 'Regular class (Wed Classes)', description: 'Regular classes following Wednesday timetable.', startDate: '2026-04-26', endDate: '2026-04-26', category: 'classNotice', isHoliday: false, priority: 'low' },
   { id: 'ACAD-15', title: 'Last day of Course Withdrawal', description: 'Final deadline to withdraw from courses with W grade.', startDate: '2026-05-04', endDate: '2026-05-04', category: 'administrative', isHoliday: false, priority: 'high' },
   { id: 'ACAD-16', title: '2nd Installment Deadline', description: 'Semester tuition 2nd installment payment deadline.', startDate: '2026-05-12', endDate: '2026-05-12', category: 'semesterFee', isHoliday: false, priority: 'urgent' },
   { id: 'ACAD-17', title: 'Holiday: Eid-ul-Adha', description: 'Eid-ul-Adha vacation break. Campus closed. All classes suspended.', startDate: '2026-05-26', endDate: '2026-06-05', category: 'holiday', isHoliday: true, priority: 'urgent' },
@@ -4686,14 +4692,14 @@ const OFFICIAL_2026_CALENDAR = [
   { id: 'ACAD-33', title: 'Last day of Grade Submission of Incomplete Grades (Spring 2026)', description: 'Deadline for resolving incomplete grades from Spring.', startDate: '2026-07-20', endDate: '2026-07-20', category: 'administrative', isHoliday: false, priority: 'low' },
   { id: 'ACAD-34', title: 'Holiday: July Mass Uprising Day', description: 'National Holiday. Campus closed. All classes cancelled.', startDate: '2026-08-05', endDate: '2026-08-05', category: 'holiday', isHoliday: true, priority: 'urgent' },
   { id: 'ACAD-35', title: 'Last date of 1st Installment', description: 'Summer 2026 1st installment payment deadline.', startDate: '2026-08-11', endDate: '2026-08-11', category: 'semesterFee', isHoliday: false, priority: 'urgent' },
-  { id: 'ACAD-36', title: 'Regular Saturday Classes', description: 'Regular classes following Saturday schedule.', startDate: '2026-08-18', endDate: '2026-08-18', category: 'event', isHoliday: false, priority: 'low' },
+  { id: 'ACAD-36', title: 'Regular Saturday Classes', description: 'Regular classes following Saturday schedule.', startDate: '2026-08-18', endDate: '2026-08-18', category: 'classNotice', isHoliday: false, priority: 'low' },
   { id: 'ACAD-37', title: 'Mid-Term Exam', description: 'Summer 2026 Mid-Term Examinations.', startDate: '2026-08-22', endDate: '2026-08-25', category: 'exam', isHoliday: false, priority: 'urgent' },
   { id: 'ACAD-38', title: 'Holiday: Eid-e-Miladunnabi', description: 'National Holiday. Campus closed. All classes suspended.', startDate: '2026-08-26', endDate: '2026-08-26', category: 'holiday', isHoliday: true, priority: 'urgent' },
   { id: 'ACAD-39', title: 'Mid-Term Exam', description: 'Summer 2026 Mid-Term Examinations continuation.', startDate: '2026-08-27', endDate: '2026-08-29', category: 'exam', isHoliday: false, priority: 'urgent' },
   { id: 'ACAD-40', title: 'Holiday: Janmashtami', description: 'Religious Holiday. Campus closed. All classes cancelled.', startDate: '2026-09-04', endDate: '2026-09-04', category: 'holiday', isHoliday: true, priority: 'urgent' },
   { id: 'ACAD-41', title: 'Last Day of Course Withdrawal', description: 'Final deadline to withdraw courses with W grade.', startDate: '2026-09-09', endDate: '2026-09-09', category: 'administrative', isHoliday: false, priority: 'high' },
   { id: 'ACAD-42', title: 'Last date of 2nd Installment', description: 'Summer 2026 2nd installment tuition fee deadline.', startDate: '2026-09-14', endDate: '2026-09-14', category: 'semesterFee', isHoliday: false, priority: 'urgent' },
-  { id: 'ACAD-43', title: 'Regular Wednesday Classes', description: 'Regular classes following Wednesday schedule.', startDate: '2026-09-24', endDate: '2026-09-24', category: 'event', isHoliday: false, priority: 'low' },
+  { id: 'ACAD-43', title: 'Regular Wednesday Classes', description: 'Regular classes following Wednesday schedule.', startDate: '2026-09-24', endDate: '2026-09-24', category: 'classNotice', isHoliday: false, priority: 'low' },
   { id: 'ACAD-44', title: 'Last date of 3rd Installment', description: 'Summer 2026 3rd installment final tuition deadline.', startDate: '2026-10-06', endDate: '2026-10-06', category: 'semesterFee', isHoliday: false, priority: 'urgent' },
   { id: 'ACAD-45', title: 'Classes will remain suspended', description: 'Classes suspended before Final Exams.', startDate: '2026-10-07', endDate: '2026-10-09', category: 'event', isHoliday: false, priority: 'medium' },
   { id: 'ACAD-46', title: 'Final Exam', description: 'Summer 2026 Final Examinations.', startDate: '2026-10-10', endDate: '2026-10-17', category: 'exam', isHoliday: false, priority: 'urgent' },
@@ -4708,22 +4714,22 @@ const OFFICIAL_2026_CALENDAR = [
   { id: 'ACAD-53', title: 'Classes Begin', description: 'Fall 2026 trimester academic classes begin.', startDate: '2026-10-27', endDate: '2026-10-27', category: 'event', isHoliday: false, priority: 'urgent' },
   { id: 'ACAD-54', title: 'Last day to drop course(s) with 100% adjustable refund', description: 'Deadline to drop courses with 100% adjustable fee refund.', startDate: '2026-10-31', endDate: '2026-10-31', category: 'administrative', isHoliday: false, priority: 'medium' },
   { id: 'ACAD-55', title: 'Last day to apply for Grade Change (Summer 2026)', description: 'Last day to apply for Grade Change of a course (if any) of Summer 2026 Trimester. No application considered after deadline.', startDate: '2026-11-04', endDate: '2026-11-04', category: 'administrative', isHoliday: false, priority: 'medium' },
-  { id: 'ACAD-56', title: 'Regular Saturday Class (online)', description: 'Makeup class: Regular Saturday classes held online on Thursday.', startDate: '2026-11-05', endDate: '2026-11-05', category: 'event', isHoliday: false, priority: 'medium' },
+  { id: 'ACAD-56', title: 'Regular Saturday Class (online)', description: 'Makeup class: Regular Saturday classes held online on Thursday.', startDate: '2026-11-05', endDate: '2026-11-05', category: 'classNotice', isHoliday: false, priority: 'medium' },
   { id: 'ACAD-57', title: 'Holiday: National Revolution and Solidarity Day', description: 'National Holiday. Campus closed. All classes suspended.', startDate: '2026-11-07', endDate: '2026-11-07', category: 'holiday', isHoliday: true, priority: 'urgent' },
   { id: 'ACAD-58', title: 'Last day of Grade Submission for Project/Thesis/Internship', description: 'Final deadline for Project/Thesis (Final Year Design Project)/Internship grade submission.', startDate: '2026-11-08', endDate: '2026-11-08', category: 'administrative', isHoliday: false, priority: 'medium' },
   { id: 'ACAD-59', title: 'Last day to drop course(s) with 50% adjustable refund only', description: 'Deadline to drop courses with 50% adjustable refund.', startDate: '2026-11-09', endDate: '2026-11-09', category: 'administrative', isHoliday: false, priority: 'medium' },
   { id: 'ACAD-60', title: 'Last day of Course Advising & Registration with Fine (Tk. 500)', description: 'Final late registration window with fine of Tk. 500.', startDate: '2026-11-09', endDate: '2026-11-09', category: 'administrative', isHoliday: false, priority: 'high' },
   { id: 'ACAD-61', title: 'Last day of Grade Submission of Incomplete Grades (Summer 2026)', description: 'Department/Program Office submission deadline for Summer 2026 incomplete grades.', startDate: '2026-11-09', endDate: '2026-11-09', category: 'administrative', isHoliday: false, priority: 'medium' },
-  { id: 'ACAD-62', title: 'Regular Saturday Class (online)', description: 'Makeup class: Regular Saturday classes held online on Thursday.', startDate: '2026-11-12', endDate: '2026-11-12', category: 'event', isHoliday: false, priority: 'medium' },
+  { id: 'ACAD-62', title: 'Regular Saturday Class (online)', description: 'Makeup class: Regular Saturday classes held online on Thursday.', startDate: '2026-11-12', endDate: '2026-11-12', category: 'classNotice', isHoliday: false, priority: 'medium' },
   { id: 'ACAD-63', title: 'Last date of 1st Installment', description: 'Tuition fee 1st installment payment deadline.', startDate: '2026-11-22', endDate: '2026-11-22', category: 'semesterFee', isHoliday: false, priority: 'urgent' },
-  { id: 'ACAD-64', title: 'Regular Sunday Class (online)', description: 'Makeup class: Regular Sunday classes held online on Thursday.', startDate: '2026-11-26', endDate: '2026-11-26', category: 'event', isHoliday: false, priority: 'medium' },
+  { id: 'ACAD-64', title: 'Regular Sunday Class (online)', description: 'Makeup class: Regular Sunday classes held online on Thursday.', startDate: '2026-11-26', endDate: '2026-11-26', category: 'classNotice', isHoliday: false, priority: 'medium' },
   { id: 'ACAD-65', title: 'Mid-Term Exam', description: 'Fall 2026 Trimester Mid-Term Examinations.', startDate: '2026-12-05', endDate: '2026-12-12', category: 'exam', isHoliday: false, priority: 'urgent' },
   { id: 'ACAD-66', title: 'Last date of 2nd Installment', description: 'Tuition fee 2nd installment payment deadline.', startDate: '2026-12-15', endDate: '2026-12-15', category: 'semesterFee', isHoliday: false, priority: 'urgent' },
   { id: 'ACAD-67', title: 'Holiday: Victory Day', description: 'National Holiday. Campus closed. All classes cancelled.', startDate: '2026-12-16', endDate: '2026-12-16', category: 'holiday', isHoliday: true, priority: 'urgent' },
-  { id: 'ACAD-68', title: 'Regular Wednesday Class (online)', description: 'Makeup class: Regular Wednesday classes held online on Thursday.', startDate: '2026-12-17', endDate: '2026-12-17', category: 'event', isHoliday: false, priority: 'medium' },
+  { id: 'ACAD-68', title: 'Regular Wednesday Class (online)', description: 'Makeup class: Regular Wednesday classes held online on Thursday.', startDate: '2026-12-17', endDate: '2026-12-17', category: 'classNotice', isHoliday: false, priority: 'medium' },
   { id: 'ACAD-69', title: 'Last Day of Course Withdrawal', description: 'Final deadline for course withdrawal with W grade.', startDate: '2026-12-23', endDate: '2026-12-23', category: 'administrative', isHoliday: false, priority: 'high' },
   { id: 'ACAD-70', title: 'Holiday: Christmas Day', description: 'Public Holiday: Christmas Day. Campus closed.', startDate: '2026-12-25', endDate: '2026-12-25', category: 'holiday', isHoliday: true, priority: 'urgent' },
-  { id: 'ACAD-71', title: 'Regular Saturday Class (online)', description: 'Makeup class: Regular Saturday classes held online on Thursday.', startDate: '2026-12-31', endDate: '2026-12-31', category: 'event', isHoliday: false, priority: 'medium' },
+  { id: 'ACAD-71', title: 'Regular Saturday Class (online)', description: 'Makeup class: Regular Saturday classes held online on Thursday.', startDate: '2026-12-31', endDate: '2026-12-31', category: 'classNotice', isHoliday: false, priority: 'medium' },
   { id: 'ACAD-72', title: 'Last date of 3rd Installment', description: 'Tuition fee 3rd installment final payment deadline.', startDate: '2027-01-13', endDate: '2027-01-13', category: 'semesterFee', isHoliday: false, priority: 'urgent' },
   { id: 'ACAD-73', title: 'Classes will remain suspended', description: 'Exam preparation: classes remain suspended.', startDate: '2027-01-21', endDate: '2027-01-24', category: 'event', isHoliday: false, priority: 'high' },
   { id: 'ACAD-74', title: 'Holiday: Shab-e-Barat', description: 'Religious Holiday: Shab-e-Barat. Campus closed.', startDate: '2027-01-24', endDate: '2027-01-24', category: 'holiday', isHoliday: true, priority: 'urgent' },
@@ -5283,6 +5289,51 @@ function isClassesSuspended(date) {
   });
 }
 
+function isClassNoticeTitle(title = '') {
+  const lower = String(title).toLowerCase();
+  if (
+    lower.includes('classes begin') ||
+    lower.includes('semester begins') ||
+    lower.includes('trimester begins') ||
+    lower.includes('suspended') ||
+    lower.includes('no classes') ||
+    lower.includes('exam prep') ||
+    lower.includes('withdrawal') ||
+    lower.includes('advising') ||
+    lower.includes('registration') ||
+    lower.includes('evaluation') ||
+    lower.includes('drop course')
+  ) {
+    return false;
+  }
+  return (
+    (lower.includes('regular') && lower.includes('class')) ||
+    lower.includes('make-up class') ||
+    lower.includes('makeup class') ||
+    lower.includes('online class') ||
+    /\b(mon|monday|tue|tuesday|wed|wednesday|thu|thursday|fri|friday|sat|saturday|sun|sunday)\s+class(?:es)?\b/.test(lower) ||
+    (lower.includes('class') && lower.includes('(online)'))
+  );
+}
+
+function normalizeNotice(notice) {
+  if (!notice || typeof notice !== 'object') return notice;
+  const cat = String(notice.category || '').toLowerCase();
+  if ((cat === '' || cat === 'event' || cat === 'other') && isClassNoticeTitle(notice.title)) {
+    return { ...notice, category: 'classNotice' };
+  }
+  if (cat === 'class' || cat === 'classnotice') {
+    return { ...notice, category: 'classNotice' };
+  }
+  return notice;
+}
+
+function formatCategoryLabel(cat) {
+  if (cat === 'classNotice' || cat === 'class') return 'CLASS NOTICE';
+  if (cat === 'semesterFee') return 'SEMESTER FEE';
+  return String(cat || 'NOTICE').toUpperCase();
+}
+
 function isExamPeriod(date) {
   const check = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   return state.notices.some(n => {
@@ -5290,7 +5341,7 @@ function isExamPeriod(date) {
     const end = parseDateStr(n.endDate);
     if (check < start || check > end) return false;
     const t = (n.title || '').toLowerCase();
-    return n.category === 'exam' || t.includes('exam');
+    return n.category === 'exam' || (t.includes('exam') && !t.includes('prep'));
   });
 }
 
@@ -5412,7 +5463,7 @@ function renderDashboardNotices() {
     card.style.transition = 'all 0.2s';
     card.innerHTML = `
       <div class="notice-card-top">
-        <span class="notice-badge ${notice.category}">${notice.category}</span>
+        <span class="notice-badge ${notice.category}">${formatCategoryLabel(notice.category)}</span>
         <span class="notice-countdown">${formatCountdownText(notice.startDate, notice.endDate)}</span>
       </div>
       <div class="notice-card-body" style="padding: 10px 0;">
@@ -5440,6 +5491,8 @@ function renderDashboardNotices() {
 function renderStats() {
   const today = state.selectedDate;
   const isHol = isDateHoliday(today);
+  const isExam = isExamPeriod(today);
+  const isSuspended = isClassesSuspended(today);
   const activeClasses = getActiveClassesForDate(today);
   const totalRoutineToday = state.classes.filter(c => {
     const weekday = routineWeekdayForDate(today);
@@ -5450,6 +5503,14 @@ function renderStats() {
     dom.statClassesVal.textContent = 'No Class';
     dom.statClassesVal.className = 'stat-value text-danger';
     dom.statClassesSub.textContent = `${totalRoutineToday} cancelled (Holiday)`;
+  } else if (isExam) {
+    dom.statClassesVal.textContent = 'No Class';
+    dom.statClassesVal.className = 'stat-value text-purple';
+    dom.statClassesSub.textContent = 'Exam Day • Routine Removed';
+  } else if (isSuspended) {
+    dom.statClassesVal.textContent = 'No Class';
+    dom.statClassesVal.className = 'stat-value text-amber';
+    dom.statClassesSub.textContent = 'Classes Suspended';
   } else {
     dom.statClassesVal.textContent = `${activeClasses.length} Active`;
     dom.statClassesVal.className = 'stat-value text-blue';
@@ -5628,97 +5689,114 @@ async function syncWithGoogleDriveWeb(push = true) {
   showToast('Google Drive & Web sync completed successfully!', 'success');
 }
 
-async function syncStudentWithServer(push = true) {
+let routineSyncInFlight = null;
+let routineSyncPendingPush = false;
+
+async function syncOfficialNoticesWithServer(push) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
   try {
     if (push) {
-      // 1. Broadcast global update to all users & devices (never push empty notices to avoid wiping others)
-      const globalPayload = {
-        source: state.student ? state.student.email : 'PC Web User',
-        classes: state.classes,
-      };
-      if (state.notices.length > 0) globalPayload.notices = state.notices;
+      if (!Array.isArray(state.notices) || state.notices.length === 0) return;
       await fetch(`${getApiBaseUrl()}/api/calendar/global-update`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(globalPayload),
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ source: state.student.email, notices: state.notices }),
+        signal: controller.signal,
       });
-
-      // 2. Push to student profile if logged in
-      if (state.student) {
-        const res = await fetch(`${getApiBaseUrl()}/api/student/sync`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            email: state.student.email,
-            student: state.student,
-            classes: state.classes,
-          }),
-        });
-        const data = await res.json();
-        if (data.classes && Array.isArray(data.classes)) {
-          state.classes = data.classes;
-        }
-      }
     } else {
-      // 1. Pull global network broadcast
-      const gRes = await fetch(`${getApiBaseUrl()}/api/calendar/global-sync`);
-      const gData = await gRes.json();
-      if (gData.version && gData.version > lastKnownGlobalVersion) {
-        lastKnownGlobalVersion = gData.version;
-        let hasChanges = false;
-
-        if (gData.classes && Array.isArray(gData.classes) && gData.classes.length > 0) {
-          if (JSON.stringify(gData.classes) !== JSON.stringify(state.classes)) {
-            state.classes = gData.classes;
-            hasChanges = true;
-          }
-        }
-
-        if (gData.notices && Array.isArray(gData.notices) && gData.notices.length > 0) {
-          if (gData.notices.length !== state.notices.length) {
-            state.notices = gData.notices;
-            hasChanges = true;
-          }
-        }
-
-        if (hasChanges) {
-          if (!state.routineRange && state.notices.length > 0) {
-            state.routineRange = autoFigureRoutineDates();
-          }
+      const response = await fetch(`${getApiBaseUrl()}/api/calendar/global-sync`, { signal: controller.signal });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (Array.isArray(data.notices) && data.notices.length > 0) {
+        const normalized = data.notices.map(normalizeNotice);
+        if (JSON.stringify(normalized) !== JSON.stringify(state.notices)) {
+          state.notices = normalized;
           renderAll();
-          saveStudentSession();
-          showToast(`⚡ Live Schedule Updated from PC (${gData.source || 'Admin'})!`, 'info');
-        }
-      }
-
-      // 2. Pull student profile & schedule if logged in
-      if (state.student) {
-        const res = await fetch(`${getApiBaseUrl()}/api/student/sync?email=${encodeURIComponent(state.student.email)}`);
-        const data = await res.json();
-        let changed = false;
-
-        if (data.student && data.student.fullName && data.student.email) {
-          const remote = data.student;
-          if (remote.fullName !== state.student.fullName || remote.studentId !== state.student.studentId || remote.department !== state.student.department) {
-            state.student = { ...state.student, fullName: remote.fullName, studentId: remote.studentId || state.student.studentId, department: remote.department || state.student.department };
-            changed = true;
-          }
-        }
-
-        if (data.classes && Array.isArray(data.classes) && data.classes.length > 0) {
-          if (JSON.stringify(data.classes) !== JSON.stringify(state.classes)) {
-            state.classes = data.classes;
-            changed = true;
-          }
-        }
-
-        if (changed) {
-          renderAll();
-          saveStudentSession();
         }
       }
     }
-  } catch (_) {}
+  } catch (error) {
+    console.warn('Official notice sync failed:', error);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function syncStudentWithServer(push = true) {
+  if (!state.student) return false;
+  const dirtyKey = `edutools_routine_dirty:${state.student.email.trim().toLowerCase()}`;
+  if (push) {
+    routineSyncPendingPush = true;
+    localStorage.setItem(dirtyKey, '1');
+  }
+  if (!routineSyncInFlight && localStorage.getItem(dirtyKey) === '1') routineSyncPendingPush = true;
+  if (routineSyncInFlight) return routineSyncInFlight;
+
+  routineSyncInFlight = (async () => {
+    do {
+      const shouldPush = routineSyncPendingPush;
+      routineSyncPendingPush = false;
+      const email = state.student.email.trim().toLowerCase();
+      try {
+        const options = shouldPush ? {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email, student: state.student, classes: state.classes,
+            routineRange: state.routineRange || null,
+            syncVersion: 1,
+          }),
+        } : {};
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        let data;
+        try {
+          const path = shouldPush ? '/api/student/sync' : `/api/student/sync?email=${encodeURIComponent(email)}`;
+          const response = await fetch(`${getApiBaseUrl()}${path}`, { ...options, signal: controller.signal });
+          data = await response.json();
+          if (!response.ok || data.success !== true) throw new Error(data.error || 'Routine sync failed');
+        } finally {
+          clearTimeout(timer);
+        }
+        if (!state.student || state.student.email.trim().toLowerCase() !== email) return false;
+        if (shouldPush && !routineSyncPendingPush) localStorage.removeItem(dirtyKey);
+        // An import/edit during a pending pull must not be overwritten by its reply.
+        if (!shouldPush && !routineSyncPendingPush) {
+          const legacyEmpty = !data.syncVersion && Array.isArray(data.classes) && data.classes.length === 0 && state.classes.length > 0;
+          const hasSchedule = !legacyEmpty && (data.hasSchedule === true || (Array.isArray(data.classes) && data.classes.length > 0));
+          if (hasSchedule && Array.isArray(data.classes)) {
+            state.classes = data.classes;
+            if (Object.hasOwn(data, 'routineRange')) state.routineRange = data.routineRange;
+          } else if ((data.hasSchedule === false || legacyEmpty) && state.classes.length > 0) {
+            routineSyncPendingPush = true;
+          }
+          if (data.student && data.student.email) {
+            const remote = data.student;
+            state.student = { ...state.student,
+              fullName: remote.fullName || state.student.fullName,
+              studentId: remote.studentId || state.student.studentId,
+              department: remote.department || state.student.department,
+            };
+          }
+          renderAll();
+          saveStudentSession();
+        }
+        await syncOfficialNoticesWithServer(shouldPush);
+      } catch (error) {
+        // Retry a failed local edit on the next polling tick, without a busy loop.
+        routineSyncPendingPush = routineSyncPendingPush || shouldPush;
+        console.warn('Routine sync failed:', error);
+        if (shouldPush) showToast('Routine saved on this device. Cloud sync failed; it will retry.', 'warning');
+        return false;
+      }
+    } while (routineSyncPendingPush);
+    return true;
+  })();
+  try {
+    return await routineSyncInFlight;
+  } finally {
+    routineSyncInFlight = null;
+  }
 }
 
 function renderNextMilestone() {
@@ -5760,7 +5838,7 @@ function renderNextMilestone() {
   const next = upcomingList[0];
   dom.milestoneTitle.textContent = next.title;
   dom.milestoneDesc.textContent = next.description || 'Upcoming academic milestone.';
-  dom.milestoneCategoryChip.textContent = next.category.toUpperCase();
+  dom.milestoneCategoryChip.textContent = formatCategoryLabel(next.category);
   dom.milestoneDatesText.textContent = `${next.startDate} ${next.startDate !== next.endDate ? 'to ' + next.endDate : ''}`;
   dom.milestoneCountdownText.textContent = formatCountdownText(next.startDate, next.endDate);
 
@@ -5899,10 +5977,10 @@ function renderAgenda() {
       }
     } else if (isSuspended) {
       dom.selectedDateSubtitle.textContent = 'Classes Suspended • Exam Preparation Period';
-      dom.selectedDateSubtitle.style.color = 'var(--warning)';
+      dom.selectedDateSubtitle.style.color = 'var(--amber)';
     } else if (isExam) {
-      dom.selectedDateSubtitle.textContent = 'Final Examinations • Regular Classes Inactive';
-      dom.selectedDateSubtitle.style.color = 'var(--accent-purple)';
+      dom.selectedDateSubtitle.textContent = 'Exam Day • All Classes Removed';
+      dom.selectedDateSubtitle.style.color = 'var(--purple)';
     } else if (!classesActive) {
       dom.selectedDateSubtitle.textContent = 'Term Complete • Classes Auto-Ended';
       dom.selectedDateSubtitle.style.color = 'var(--text-muted)';
@@ -5912,7 +5990,8 @@ function renderAgenda() {
     }
     dom.holidayTag.style.display = 'none';
     dom.dayHolidayBanner.style.display = 'none';
-    dom.dayClassesSection.style.display = 'block';
+    // Remove class routine completely on exam days and class suspension periods!
+    dom.dayClassesSection.style.display = (isExam || isSuspended) ? 'none' : 'block';
 
     // Render classes
     dom.dayClassesList.innerHTML = '';
@@ -5977,7 +6056,7 @@ function renderAgenda() {
       box.style.marginBottom = '8px';
       box.innerHTML = `
         <div class="notice-card-top">
-          <span class="notice-badge ${n.category}">${n.category}</span>
+          <span class="notice-badge ${n.category}">${formatCategoryLabel(n.category)}</span>
           <span class="notice-countdown">${formatCountdownText(n.startDate, n.endDate)}</span>
         </div>
         <div class="notice-card-body">
@@ -6044,7 +6123,7 @@ function renderNotices() {
     card.className = `notice-card ${notice.category}`;
     card.innerHTML = `
       <div class="notice-card-top">
-        <span class="notice-badge ${notice.category}">${notice.category}</span>
+        <span class="notice-badge ${notice.category}">${formatCategoryLabel(notice.category)}</span>
         <span class="notice-countdown">${formatCountdownText(notice.startDate, notice.endDate)}</span>
       </div>
       <div class="notice-card-body">
@@ -6163,7 +6242,7 @@ function renderNotifications() {
           type: 'holiday'
         });
       });
-    } else {
+    } else if (!isExamPeriod(cur) && !isClassesSuspended(cur)) {
       activeClasses.forEach(c => {
         if (c.reminderEnabled) {
           const mins = c.customReminderMinutes || state.reminderSettings.classMinutes;
@@ -6601,8 +6680,8 @@ function generateIcsExport() {
     const daysInMonth = new Date(startYear, m + 1, 0).getDate();
     for (let d = 1; d <= daysInMonth; d++) {
       const cur = new Date(startYear, m, d);
-      // Strictly omit if holiday!
-      if (!isDateHoliday(cur)) {
+      // Strictly omit if holiday, exam day, or class suspension!
+      if (!isDateHoliday(cur) && !isExamPeriod(cur) && !isClassesSuspended(cur)) {
         const classes = getActiveClassesForDate(cur);
         classes.forEach(c => {
           const dateStr = formatDateISO(cur).replace(/-/g, '');
@@ -6867,11 +6946,14 @@ function parseIcsContent(text) {
         cat.includes('semesterfee') ||
         cat.includes('fee');
 
+      const isClassNote = cat.includes('class') || isClassNoticeTitle(sum);
+
       let category = 'event';
       if (isHol) category = 'holiday';
       else if (isExam) category = 'exam';
       else if (isAdmin) category = 'administrative';
       else if (isFee) category = 'semesterFee';
+      else if (isClassNote) category = 'classNotice';
 
       const sDate = parseIcsDate(dtStart);
       const eDate = parseIcsDate(dtEnd || dtStart);
@@ -9132,6 +9214,8 @@ function initToolsSection() {
 
     const isHol = isDateHoliday(date);
     const isSemBrk = isSemesterBreak(date);
+    const isExam = isExamPeriod(date);
+    const isSusp = isClassesSuspended(date);
     const activeClasses = getActiveClassesForDate(date);
     const holidayNotices = getHolidayNoticesForDate(date);
     const otherNotices = getOtherNoticesForDate(date);
@@ -9143,6 +9227,12 @@ function initToolsSection() {
       holidayBanner.style.display = 'block';
       document.getElementById('toolsCalHolidayTitle').textContent = holidayNotices.map(h => h.title).join(' • ') || (isSemBrk ? 'Semester Break' : 'Academic Holiday');
       document.getElementById('toolsCalHolidayDesc').textContent = holidayNotices.map(h => h.description).filter(Boolean).join(' ') || 'Campus closed.';
+      classesSection.style.display = 'none';
+    } else if (isExam || isSusp) {
+      subtitleEl.textContent = isExam ? 'Exam Day • All Classes Removed' : 'Classes Suspended';
+      subtitleEl.style.color = isExam ? 'var(--purple)' : 'var(--amber)';
+      holidayTag.style.display = 'none';
+      holidayBanner.style.display = 'none';
       classesSection.style.display = 'none';
     } else {
       subtitleEl.textContent = `${activeClasses.length} class${activeClasses.length !== 1 ? 'es' : ''} scheduled`;

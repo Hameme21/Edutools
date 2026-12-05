@@ -46,19 +46,25 @@ class DailyScheduleWidget extends StatelessWidget {
                   Text(
                     schedule.isHoliday
                         ? 'Academic Holiday • All Classes Removed'
-                        : (schedule.isOutsideRoutineRange
-                            ? (schedule.isAfterRoutineEnd
-                                ? 'Classes Suspended / Term Ended'
-                                : 'Term Not Started Yet')
-                            : '${schedule.activeClasses.length} ${schedule.activeClasses.length == 1 ? 'class' : 'classes'} scheduled'),
+                        : (schedule.isExamDay
+                            ? 'Exam Day • All Classes Removed'
+                            : (schedule.isClassesSuspended
+                                ? 'Classes Suspended • Exam Preparation'
+                                : (schedule.isOutsideRoutineRange
+                                    ? (schedule.isAfterRoutineEnd
+                                        ? 'Classes Suspended / Term Ended'
+                                        : 'Term Not Started Yet')
+                                    : '${schedule.activeClasses.length} ${schedule.activeClasses.length == 1 ? 'class' : 'classes'} scheduled'))),
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
                       color: schedule.isHoliday
                           ? const Color(0xFFEF4444)
-                          : (schedule.isOutsideRoutineRange
-                              ? const Color(0xFFF59E0B)
-                              : Colors.grey),
+                          : (schedule.isExamDay
+                              ? const Color(0xFF8B5CF6)
+                              : (schedule.isClassesSuspended || schedule.isOutsideRoutineRange
+                                  ? const Color(0xFFF59E0B)
+                                  : Colors.grey)),
                     ),
                   ),
                 ],
@@ -82,6 +88,31 @@ class DailyScheduleWidget extends StatelessWidget {
                       'Holiday',
                       style: TextStyle(
                         color: Color(0xFFEF4444),
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ] else if (schedule.isExamDay) ...[
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF8B5CF6).withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: const Color(0xFF8B5CF6).withValues(alpha: 0.3)),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    Icon(Icons.assignment_rounded, size: 14, color: Color(0xFF8B5CF6)),
+                    SizedBox(width: 4),
+                    Text(
+                      'Exam Day',
+                      style: TextStyle(
+                        color: Color(0xFF8B5CF6),
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),
@@ -148,8 +179,8 @@ class DailyScheduleWidget extends StatelessWidget {
           const SizedBox(height: 16),
         ],
 
-        // 3. Classes Schedule (Completely omitted if isHoliday == true)
-        if (!schedule.isHoliday) ...[
+        // 3. Classes Schedule (Completely omitted on holidays, exam days, and class suspensions)
+        if (!schedule.isHoliday && !schedule.isExamDay && !schedule.isClassesSuspended) ...[
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

@@ -79,8 +79,8 @@ class ReminderService {
             ));
           }
         }
-      } else {
-        // 2. CLASS REMINDERS (Default: 10 mins before class, or class custom override)
+      } else if (!daySchedule.isExamDay && !daySchedule.isClassesSuspended) {
+        // 2. CLASS REMINDERS (Suppressed completely during exam days & class suspensions)
         if (_settings.enableClassReminders) {
           for (var cls in daySchedule.activeClasses) {
             if (!cls.reminderEnabled) continue;

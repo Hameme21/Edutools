@@ -5,6 +5,7 @@ enum NoticeCategory {
   semesterFee,
   exam,
   administrative,
+  classNotice,
   event,
   other,
 }
@@ -28,6 +29,30 @@ class AcademicNotice {
   final bool reminderEnabled;
   final TimeOfDay? customReminderTime; // Custom time override for this notice
   final bool? customRemindDayBefore; // Custom day-before flag override
+
+  /// Returns true for makeup / regular / online class notices (e.g. "Regular Saturday Class (online)").
+  static bool isClassScheduleNoticeTitle(String title) {
+    final lower = title.toLowerCase();
+    if (lower.contains('classes begin') ||
+        lower.contains('semester begins') ||
+        lower.contains('trimester begins') ||
+        lower.contains('suspended') ||
+        lower.contains('no classes') ||
+        lower.contains('exam prep') ||
+        lower.contains('withdrawal') ||
+        lower.contains('advising') ||
+        lower.contains('registration') ||
+        lower.contains('evaluation') ||
+        lower.contains('drop course')) {
+      return false;
+    }
+    return (lower.contains('regular') && lower.contains('class')) ||
+        lower.contains('make-up class') ||
+        lower.contains('makeup class') ||
+        lower.contains('online class') ||
+        RegExp(r'\b(mon|monday|tue|tuesday|wed|wednesday|thu|thursday|fri|friday|sat|saturday|sun|sunday)\s+class(?:es)?\b').hasMatch(lower) ||
+        (lower.contains('class') && lower.contains('(online)'));
+  }
 
   AcademicNotice({
     required this.id,
@@ -111,6 +136,8 @@ class AcademicNotice {
         return 'Examination';
       case NoticeCategory.administrative:
         return 'Administrative';
+      case NoticeCategory.classNotice:
+        return 'Class Notice';
       case NoticeCategory.event:
         return 'Event';
       case NoticeCategory.other:
@@ -128,6 +155,8 @@ class AcademicNotice {
         return Icons.assignment_rounded;
       case NoticeCategory.administrative:
         return Icons.admin_panel_settings_rounded;
+      case NoticeCategory.classNotice:
+        return Icons.school_rounded;
       case NoticeCategory.event:
         return Icons.celebration_rounded;
       case NoticeCategory.other:
@@ -145,6 +174,8 @@ class AcademicNotice {
         return const Color(0xFF8E24AA);
       case NoticeCategory.administrative:
         return const Color(0xFF3949AB);
+      case NoticeCategory.classNotice:
+        return const Color(0xFF0EA5E9);
       case NoticeCategory.event:
         return const Color(0xFF00897B);
       case NoticeCategory.other:
@@ -180,10 +211,18 @@ class AcademicNotice {
       parsedCat = NoticeCategory.exam;
     } else if (catStr.contains('admin')) {
       parsedCat = NoticeCategory.administrative;
+    } else if (catStr.contains('class')) {
+      parsedCat = NoticeCategory.classNotice;
     } else if (catStr.contains('event')) {
       parsedCat = NoticeCategory.event;
     } else {
       parsedCat = NoticeCategory.other;
+    }
+
+    final titleText = json['title']?.toString() ?? 'Untitled Notice';
+    if ((parsedCat == NoticeCategory.event || parsedCat == NoticeCategory.other) &&
+        isClassScheduleNoticeTitle(titleText)) {
+      parsedCat = NoticeCategory.classNotice;
     }
 
     final prioStr = json['priority']?.toString().toLowerCase() ?? '';
@@ -212,7 +251,7 @@ class AcademicNotice {
 
     return AcademicNotice(
       id: json['id']?.toString() ?? UniqueKey().toString(),
-      title: json['title']?.toString() ?? 'Untitled Notice',
+      title: titleText,
       description: json['description']?.toString() ?? '',
       startDate: startParsed,
       endDate: endParsed,
