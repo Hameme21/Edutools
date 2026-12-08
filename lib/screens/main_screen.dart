@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../state/calendar_state.dart';
 import '../widgets/educal_logo.dart';
+import '../widgets/educational_3d_experience.dart';
 import 'dashboard/dashboard_screen.dart';
 import 'notices/notices_screen.dart';
 import 'setup/setup_screen.dart';
@@ -300,9 +301,19 @@ class _MainScreenState extends State<MainScreen> {
           const SizedBox(width: 4),
         ],
       ),
-      body: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 200),
-        child: _buildCurrentTab(),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          const Positioned.fill(
+            child: Educational3DBackground(),
+          ),
+          OilTransitionSwitcher(
+            child: KeyedSubtree(
+              key: ValueKey<int>(widget.state.currentTabIndex),
+              child: _buildCurrentTab(),
+            ),
+          ),
+        ],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: widget.state.currentTabIndex,

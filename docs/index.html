@@ -2966,6 +2966,251 @@ body {
   background: var(--border-color);
 }
 
+/* ===================== BLENDER 3D, OIL TRANSITION & PAGE CURLING ===================== */
+.auth-gate {
+  background: rgba(241, 245, 249, 0.68) !important;
+  backdrop-filter: blur(6px);
+}
+[data-theme="dark"] .auth-gate {
+  background: rgba(11, 17, 32, 0.66) !important;
+}
+.app-container {
+  position: relative;
+  z-index: 2;
+}
+.edutools-3d-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.edutools-3d-backdrop {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  opacity: 0.22;
+  filter: saturate(1.18) contrast(1.06);
+  transform: scale(1.04);
+  transition: opacity 0.4s ease, transform 0.6s ease-out;
+}
+[data-theme="dark"] .edutools-3d-backdrop {
+  opacity: 0.28;
+  filter: saturate(1.25) brightness(0.86);
+}
+.edutools-3d-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.12), transparent 52%),
+              radial-gradient(circle at 82% 76%, rgba(139, 92, 246, 0.12), transparent 55%),
+              linear-gradient(180deg, rgba(248, 250, 252, 0.72) 0%, rgba(241, 245, 249, 0.84) 100%);
+}
+[data-theme="dark"] .edutools-3d-scrim {
+  background: radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.16), transparent 52%),
+              radial-gradient(circle at 82% 76%, rgba(139, 92, 246, 0.16), transparent 55%),
+              linear-gradient(180deg, rgba(11, 17, 32, 0.68) 0%, rgba(11, 17, 32, 0.86) 100%);
+}
+#edutools3dCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Organic Oil Paint Transition Overlay */
+.oil-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.oil-transition-overlay.active {
+  opacity: 1;
+}
+#oilTransitionCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Blender 3D Interactive Studio Showcase Card */
+.blender-3d-showcase {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-lg, 16px);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(30, 58, 138, 0.88) 52%, rgba(76, 29, 149, 0.86) 100%);
+  color: #F8FAFC;
+  box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.45);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  perspective: 1100px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+.blender-3d-showcase:hover {
+  transform: perspective(1100px) rotateX(2deg) rotateY(-2deg) translateY(-2px);
+  box-shadow: 0 24px 44px -14px rgba(37, 99, 235, 0.42);
+}
+.blender-3d-copy h3 {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 6px 0 6px;
+  letter-spacing: -0.01em;
+}
+.blender-3d-copy p {
+  font-size: 12.5px;
+  color: rgba(226, 232, 240, 0.86);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.blender-3d-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7DD3FC;
+}
+.blender-3d-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.blender-3d-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.blender-3d-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+.blender-3d-preview {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
+  aspect-ratio: 16 / 9;
+  background: #0B1120;
+}
+.blender-3d-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 780px) {
+  .blender-3d-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 3D Page Curling Surfaces & Interactive Corner Curl */
+.stat-card,
+.notice-card,
+.next-milestone-banner,
+.calendar-card,
+.daily-agenda-card,
+.tool-card,
+.quick-sync-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s ease;
+}
+.stat-card::after,
+.notice-card::after,
+.next-milestone-banner::after,
+.tool-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 0 0;
+  border-color: transparent rgba(255, 255, 255, 0.18) transparent transparent;
+  box-shadow: -3px 3px 8px rgba(15, 23, 42, 0.14);
+  pointer-events: none;
+  border-bottom-left-radius: 8px;
+  transition: border-width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  opacity: 0;
+}
+.stat-card:hover,
+.notice-card:hover,
+.tool-card:hover {
+  transform: perspective(1000px) rotateX(2.4deg) rotateY(-2.8deg) translateY(-3px);
+}
+.stat-card:hover::after,
+.notice-card:hover::after,
+.next-milestone-banner:hover::after,
+.tool-card:hover::after {
+  opacity: 1;
+  border-width: 0 22px 22px 0;
+  border-color: transparent rgba(148, 163, 184, 0.38) rgba(37, 99, 235, 0.18) transparent;
+}
+@keyframes pageCurlEnter {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-22deg) rotateX(8deg) scale(0.96);
+    transform-origin: left center;
+  }
+  55% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(4deg) rotateX(-1deg) scale(1.006);
+    transform-origin: left center;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) rotateX(0deg) scale(1);
+    transform-origin: left center;
+  }
+}
+.tab-pane.page-curl-enter {
+  animation: pageCurlEnter 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.curl-flip-demo {
+  animation: pageCurlEnter 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-pane.page-curl-enter,
+  .curl-flip-demo {
+    animation: none !important;
+  }
+  .blender-3d-showcase:hover,
+  .stat-card:hover,
+  .notice-card:hover,
+  .tool-card:hover {
+    transform: none !important;
+  }
+}
+
 </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2987,6 +3232,15 @@ body {
   </script>
 </head>
 <body>
+  <!-- ===================== BLENDER 3D EDUCATIONAL STAGE & OIL OVERLAY ===================== -->
+  <div class="edutools-3d-stage" id="edutools3dStage" aria-hidden="true">
+    <img src="assets/3d/edutools_3d_bg.png" alt="" class="edutools-3d-backdrop" id="edutools3dBackdrop">
+    <div class="edutools-3d-scrim"></div>
+    <canvas id="edutools3dCanvas"></canvas>
+  </div>
+  <div class="oil-transition-overlay" id="oilTransitionOverlay" aria-hidden="true">
+    <canvas id="oilTransitionCanvas"></canvas>
+  </div>
   <!-- ===================== AUTH GATE: Login / Register Screen ===================== -->
   <div class="auth-gate" id="authGate">
     <div class="auth-gate-inner">
@@ -3335,6 +3589,22 @@ body {
               <span class="stat-sub" id="statSyncSub">Login with Student Email</span>
             </div>
             <div class="stat-icon-box indigo"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+          </div>
+        </div>
+
+        <!-- Blender 3D Educational Scene Showcase -->
+        <div class="blender-3d-showcase" id="blender3dShowcase">
+          <div class="blender-3d-copy">
+            <span class="blender-3d-pill"><i class="fa-solid fa-cubes"></i> Blender 3D Studio Stage</span>
+            <h3>Interactive 3D Study Universe</h3>
+            <p>Rendered in Blender 5.3 with animated curling textbook pages, diploma scroll, graduation cap, academic globe & iridescent oil-paint transitions.</p>
+            <div class="blender-3d-actions">
+              <button type="button" class="blender-3d-btn" id="triggerOilTransitionBtn"><i class="fa-solid fa-droplet"></i> Oil Transition</button>
+              <button type="button" class="blender-3d-btn" id="triggerPageCurlBtn"><i class="fa-solid fa-book-open"></i> 3D Page Curl</button>
+            </div>
+          </div>
+          <div class="blender-3d-preview">
+            <img src="assets/3d/edutools_3d_animation.webp" alt="Blender 3D educational animation with curling pages and oil transition" loading="lazy">
           </div>
         </div>
 
@@ -7191,8 +7461,12 @@ function initEventListeners() {
       const target = btn.dataset.tab;
       state.activeTab = target;
 
-      dom.navTabs.forEach(b => b.classList.toggle('active', b.dataset.tab === target));
-      dom.tabPanes.forEach(p => p.classList.toggle('active', p.id === `tab-${target}`));
+      const applyTab = () => {
+        dom.navTabs.forEach(b => b.classList.toggle('active', b.dataset.tab === target));
+        dom.tabPanes.forEach(p => p.classList.toggle('active', p.id === `tab-${target}`));
+        if (window.triggerPageCurlReveal) window.triggerPageCurlReveal(target);
+      };
+      if (window.triggerOilTransition) window.triggerOilTransition(applyTab); else applyTab();
     });
   });
 
@@ -8561,8 +8835,12 @@ function initAuthGate() {
 
 function switchToTab(tabName) {
   state.activeTab = tabName;
-  dom.navTabs.forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
-  dom.tabPanes.forEach(p => p.classList.toggle('active', p.id === `tab-${tabName}`));
+  const applySwitch = () => {
+    dom.navTabs.forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    dom.tabPanes.forEach(p => p.classList.toggle('active', p.id === `tab-${tabName}`));
+    if (window.triggerPageCurlReveal) window.triggerPageCurlReveal(tabName);
+  };
+  if (window.triggerOilTransition) window.triggerOilTransition(applySwitch); else applySwitch();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -9291,6 +9569,240 @@ document.addEventListener('DOMContentLoaded', () => {
     showAuthGate();
   }
 });
+
+
+// ===================== EDUTOOLS BLENDER 3D STAGE, OIL TRANSITION & PAGE CURLING =====================
+(function initEdutools3DEngine() {
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stageCanvas = document.getElementById('edutools3dCanvas');
+  const backdropEl = document.getElementById('edutools3dBackdrop');
+  const oilOverlay = document.getElementById('oilTransitionOverlay');
+  const oilCanvas = document.getElementById('oilTransitionCanvas');
+
+  let mouseNormX = 0;
+  let mouseNormY = 0;
+  let scrollRatio = 0;
+
+  window.addEventListener('pointermove', (e) => {
+    mouseNormX = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+    mouseNormY = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+    if (backdropEl && !prefersReduced) {
+      backdropEl.style.transform = `scale(1.05) translate(${(-mouseNormX * 14).toFixed(1)}px, ${(-mouseNormY * 10).toFixed(1)}px)`;
+    }
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    scrollRatio = Math.min(window.scrollY / 600, 1.5);
+  }, { passive: true });
+
+  // Build 3D wireframe polyhedra & orbital educational rings in perspective projection
+  function makeOctaVertices(r) {
+    return [
+      [r, 0, 0], [-r, 0, 0], [0, r, 0], [0, -r, 0], [0, 0, r], [0, 0, -r],
+    ];
+  }
+  const OCTA_EDGES = [
+    [0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2],
+  ];
+
+  function makeBookVertices(w, h, curlPhase) {
+    const c = Math.sin(curlPhase) * h * 0.45;
+    return [
+      [0, -h, 0], [0, h, 0],
+      [-w, -h, h * 0.25], [-w, h, h * 0.25],
+      [w, -h, h * 0.25], [w, h, h * 0.25],
+      [w * 0.55, -h * 0.9, h * 0.72 + c], [w * 0.55, h * 0.9, h * 0.72 + c],
+    ];
+  }
+  const BOOK_EDGES = [
+    [0,1],[0,2],[1,3],[2,3],[0,4],[1,5],[4,5],[0,6],[1,7],[6,7],
+  ];
+
+  const floatingBodies = [
+    { kind: 'book', x: 0.14, y: 0.24, z: 340, size: 34, rx: 0.5, ry: 0.3, rz: 0.2, vx: 0.008, vy: 0.011, color: 'rgba(59, 130, 246, 0.34)' },
+    { kind: 'octa', x: 0.87, y: 0.22, z: 300, size: 32, rx: 0.2, ry: 0.6, rz: 0.1, vx: 0.012, vy: 0.009, color: 'rgba(139, 92, 246, 0.36)' },
+    { kind: 'atom', x: 0.84, y: 0.74, z: 320, size: 36, rx: 0.7, ry: 0.2, rz: 0.4, vx: 0.010, vy: 0.014, color: 'rgba(20, 184, 166, 0.34)' },
+    { kind: 'book', x: 0.12, y: 0.78, z: 360, size: 28, rx: 0.4, ry: -0.4, rz: 0.2, vx: 0.009, vy: 0.012, color: 'rgba(245, 158, 11, 0.30)' },
+    { kind: 'octa', x: 0.50, y: 0.14, z: 420, size: 22, rx: 0.8, ry: 0.1, rz: 0.5, vx: 0.007, vy: 0.010, color: 'rgba(56, 189, 248, 0.26)' },
+  ];
+
+  function project3D(pt, obj, cx, cy, timeSec) {
+    let [x, y, z] = pt;
+    const ax = obj.rx + timeSec * obj.vx * 18 + mouseNormY * 0.25;
+    const ay = obj.ry + timeSec * obj.vy * 18 + mouseNormX * 0.35;
+    const az = obj.rz + scrollRatio * 0.3;
+
+    // Rotate X
+    let y1 = y * Math.cos(ax) - z * Math.sin(ax);
+    let z1 = y * Math.sin(ax) + z * Math.cos(ax);
+    // Rotate Y
+    let x2 = x * Math.cos(ay) + z1 * Math.sin(ay);
+    let z2 = -x * Math.sin(ay) + z1 * Math.cos(ay);
+    // Rotate Z
+    let x3 = x2 * Math.cos(az) - y1 * Math.sin(az);
+    let y3 = x2 * Math.sin(az) + y1 * Math.cos(az);
+
+    const fov = 420;
+    const scale = fov / (fov + obj.z + z2);
+    return [cx + x3 * scale, cy + y3 * scale];
+  }
+
+  function render3DBackground(nowMs) {
+    if (!stageCanvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (stageCanvas.width !== Math.floor(w * dpr) || stageCanvas.height !== Math.floor(h * dpr)) {
+      stageCanvas.width = Math.floor(w * dpr);
+      stageCanvas.height = Math.floor(h * dpr);
+    }
+    const ctx = stageCanvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const t = nowMs * 0.001;
+    floatingBodies.forEach((obj, idx) => {
+      const cx = obj.x * w - mouseNormX * (16 + idx * 4);
+      const cy = obj.y * h + Math.sin(t * 0.8 + idx) * 12 - mouseNormY * (12 + idx * 3);
+      ctx.strokeStyle = obj.color;
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = 'round';
+
+      if (obj.kind === 'atom') {
+        for (let r = 0; r < 3; r++) {
+          ctx.beginPath();
+          const steps = 28;
+          const tilt = (r * Math.PI) / 3;
+          for (let s = 0; s <= steps; s++) {
+            const ang = (s / steps) * Math.PI * 2;
+            const px = Math.cos(ang) * obj.size;
+            const py = Math.sin(ang) * obj.size * 0.42;
+            const rx = px * Math.cos(tilt) - py * Math.sin(tilt);
+            const ry = px * Math.sin(tilt) + py * Math.cos(tilt);
+            const [sx, sy] = project3D([rx, ry, Math.sin(ang) * 10], obj, cx, cy, t);
+            if (s === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+          }
+          ctx.stroke();
+        }
+        return;
+      }
+
+      const verts = obj.kind === 'book'
+        ? makeBookVertices(obj.size, obj.size * 0.78, t * 1.4 + idx)
+        : makeOctaVertices(obj.size);
+      const edges = obj.kind === 'book' ? BOOK_EDGES : OCTA_EDGES;
+      const projected = verts.map(v => project3D(v, obj, cx, cy, t));
+
+      ctx.beginPath();
+      edges.forEach(([a, b]) => {
+        ctx.moveTo(projected[a][0], projected[a][1]);
+        ctx.lineTo(projected[b][0], projected[b][1]);
+      });
+      ctx.stroke();
+    });
+
+    if (!prefersReduced) {
+      requestAnimationFrame(render3DBackground);
+    }
+  }
+
+  if (stageCanvas) {
+    render3DBackground(performance.now());
+  }
+
+  // Organic Iridescent Oil-Paint Fluid Transition
+  let oilAnimId = null;
+  window.triggerOilTransition = function triggerOilTransition(onMidpoint) {
+    if (prefersReduced || !oilOverlay || !oilCanvas) {
+      if (typeof onMidpoint === 'function') onMidpoint();
+      return;
+    }
+    if (oilAnimId) cancelAnimationFrame(oilAnimId);
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    oilCanvas.width = w;
+    oilCanvas.height = h;
+    const ctx = oilCanvas.getContext('2d');
+    const duration = 640;
+    const start = performance.now();
+    let switched = false;
+
+    oilOverlay.classList.add('active');
+
+    function frame(now) {
+      const p = Math.min((now - start) / duration, 1);
+      if (p >= 0.46 && !switched) {
+        switched = true;
+        if (typeof onMidpoint === 'function') onMidpoint();
+      }
+
+      ctx.clearRect(0, 0, w, h);
+      const waveFront = p < 0.5
+        ? (p * 2)
+        : (1 - (p - 0.5) * 2);
+      const alpha = Math.sin(p * Math.PI);
+
+      // Multi-band iridescent oil swirl curtain
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0.0, `rgba(15, 23, 42, ${(0.88 * alpha).toFixed(3)})`);
+      grad.addColorStop(0.32, `rgba(37, 99, 235, ${(0.85 * alpha).toFixed(3)})`);
+      grad.addColorStop(0.66, `rgba(139, 92, 246, ${(0.84 * alpha).toFixed(3)})`);
+      grad.addColorStop(0.86, `rgba(20, 184, 166, ${(0.82 * alpha).toFixed(3)})`);
+      grad.addColorStop(1.0, `rgba(245, 158, 11, ${(0.72 * alpha).toFixed(3)})`);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      const maxX = w * Math.min(waveFront * 1.32, 1.15);
+      ctx.moveTo(0, 0);
+      const lobes = 6;
+      for (let i = 0; i <= 32; i++) {
+        const y = (i / 32) * h;
+        const swirl = Math.sin((i / 32) * Math.PI * lobes + p * 8.0) * 65 * alpha;
+        ctx.lineTo(Math.max(0, maxX + swirl), y);
+      }
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fill();
+
+      if (p < 1) {
+        oilAnimId = requestAnimationFrame(frame);
+      } else {
+        ctx.clearRect(0, 0, w, h);
+        oilOverlay.classList.remove('active');
+        oilAnimId = null;
+      }
+    }
+
+    oilAnimId = requestAnimationFrame(frame);
+  };
+
+  window.triggerPageCurlReveal = function triggerPageCurlReveal(tabName) {
+    const pane = document.getElementById(`tab-${tabName}`);
+    if (!pane || prefersReduced) return;
+    pane.classList.remove('page-curl-enter');
+    void pane.offsetWidth;
+    pane.classList.add('page-curl-enter');
+  };
+
+  document.getElementById('triggerOilTransitionBtn')?.addEventListener('click', () => {
+    window.triggerOilTransition();
+  });
+  document.getElementById('triggerPageCurlBtn')?.addEventListener('click', () => {
+    const activePane = document.querySelector('.tab-pane.active');
+    if (activePane) {
+      activePane.classList.remove('page-curl-enter');
+      void activePane.offsetWidth;
+      activePane.classList.add('page-curl-enter');
+    }
+    const showcase = document.getElementById('blender3dShowcase');
+    if (showcase) {
+      showcase.classList.remove('curl-flip-demo');
+      void showcase.offsetWidth;
+      showcase.classList.add('curl-flip-demo');
+    }
+  });
+})();
 
 </script>
 </body>

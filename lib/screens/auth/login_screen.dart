@@ -8,6 +8,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../state/calendar_state.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/educational_3d_experience.dart';
 import 'student_login_dialog.dart';
 import 'google_registration_dialog.dart';
 import '../../services/api_service.dart';
@@ -212,11 +213,17 @@ class _LoginScreenState extends State<LoginScreen>
 
     return Scaffold(
       backgroundColor: isDark ? AppTheme.surfaceDark : const Color(0xFFF8FAFC),
-      body: SafeArea(
-        child: FadeTransition(
-          opacity: _fadeAnim,
-          child: Center(
-            child: SingleChildScrollView(
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          const Positioned.fill(
+            child: Educational3DBackground(opacity: 0.24),
+          ),
+          SafeArea(
+            child: FadeTransition(
+              opacity: _fadeAnim,
+              child: Center(
+                child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 28),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -471,6 +478,8 @@ class _LoginScreenState extends State<LoginScreen>
             ),
           ),
         ),
+      ),
+        ],
       ),
     );
   }

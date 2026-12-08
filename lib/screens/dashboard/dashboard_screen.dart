@@ -7,6 +7,7 @@ import 'daily_schedule_widget.dart';
 import 'upcoming_events_countdown_widget.dart';
 import '../reminders/class_reminder_dialog.dart';
 import '../reminders/notice_reminder_dialog.dart';
+import '../../widgets/educational_3d_experience.dart';
 
 class DashboardScreen extends StatelessWidget {
   final CalendarState state;
@@ -95,11 +96,17 @@ class DashboardScreen extends StatelessWidget {
           _buildStatsRow(stats, isDark, context),
           const SizedBox(height: 16),
 
+          // Blender 3D Educational Studio Card
+          const Blender3DShowcaseBanner(),
+          const SizedBox(height: 16),
+
           // Upcoming Milestones & Countdowns
-          UpcomingEventsCountdownWidget(
-            notices: state.notices,
-            onSelectDate: (date) => state.selectDate(date),
-            onCustomizeReminder: (notice) => _openNoticeReminderDialog(context, notice),
+          PageCurlCard(
+            child: UpcomingEventsCountdownWidget(
+              notices: state.notices,
+              onSelectDate: (date) => state.selectDate(date),
+              onCustomizeReminder: (notice) => _openNoticeReminderDialog(context, notice),
+            ),
           ),
           const SizedBox(height: 16),
 
